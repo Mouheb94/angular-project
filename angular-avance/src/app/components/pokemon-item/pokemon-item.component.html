@@ -1,0 +1,13 @@
+<div class="pokemon-item row align-items-center p-3"*ngIf="pokemon"
+ [ngClass]="{'gender-male': pokemon.gender==='male',
+  'gender-female':pokemon.gender==='female'}">
+    <div class="col-9">
+            {{pokemon.name }} - {{pokemon.gender}} 
+            <!-- -{{pokemon.cerationDate| date:'long':undefined:'fr-FR'|uppercase}} -->
+    </div>
+    <div class="col-3">
+        <button class="btn btn-primary" (click)="onPokemonDelete()">
+            Supprimer
+        </button>
+    </div>
+</div>

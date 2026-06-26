@@ -1,0 +1,58 @@
+<nav class="navbar header bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand">
+      Pokédex
+    </a>
+
+  <div>
+    <button class="btn btn-primary" (click)="login()" *ngIf="!authService.isLoggedIn">
+      Se connecter
+    </button>
+    <button class="btn btn-danger" (click)="logout()"*ngIf="authService.isLoggedIn">
+      Se déconnecter
+    </button>
+  </div>
+</div>
+</nav>
+
+
+<div class="container mt-5" >
+  <div>
+    {{status$|async}}
+  </div>
+
+
+
+  <div class="row mb-3">
+    <div class="col-9">
+      <input type="text" class="form-control "[(ngModel)]="currentPokemonName">
+    
+    </div>
+  <div class="col-3">
+    <button class="btn btn-primary" (click)="onAddPokemonClick()" >
+      Ajouter
+    </button>
+  </div>
+</div>
+
+<input  type="text" class="form-control mb-3" [(ngModel)]="currentSerch">
+
+<div class="row justify-content-center" *ngIf="isLoading">
+<div class="spinner-border text-primary " role="status">
+  <span class="visually-hidden">Loading...</span>
+</div>
+</div>
+
+<div class="text-center">
+  <span *ngIf="errorMessage">
+    {{errorMessage}}
+  </span>
+</div>
+
+
+<ng-container *ngIf="!isLoading">
+<app-pokemon-item  (click)="goToPokemonPage(index)" *ngFor="let pokemon of pokemons|serchPokemon:currentSerch;let index = index" [pokemon]="pokemon" (delete)="onDeletePokemon(index)">
+</app-pokemon-item>
+</ng-container>
+</div>
+

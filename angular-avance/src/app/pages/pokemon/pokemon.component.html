@@ -1,0 +1,19 @@
+<div class="mb-3" >
+    <button class="btn btn-secondary me-3" routerLink="/">
+        Retour a l'accueil
+    </button>
+    <button class="btn btn-primary" [routerLink]="['/pokemon',currentIndex]" [queryParams]="{'isEditing':true}"*ngIf="!isEditing">
+        Editer
+    </button>
+    <button class="btn btn-primary" [routerLink]="['/pokemon',currentIndex]" [queryParams]="{'isEditing':false}"*ngIf="isEditing">
+        Valider
+    </button>
+</div>
+<h1 [ngClass]="{'is-editing': isEditing}">Pokémon - {{currentIndex}}</h1>
+
+<ul class="nav nav-tabs">
+    <li class="nav-item" *ngFor="let tab of tabs">
+      <a class="nav-link active" [routerLink]="tab.path" routerLinkActive="active" >{{tab.name}}</a>
+    </li>
+</ul>
+<router-outlet></router-outlet>

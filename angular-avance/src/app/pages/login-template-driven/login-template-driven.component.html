@@ -1,0 +1,37 @@
+<div class="container mt-5">
+    <h1 class="mb-3">Conexion</h1>
+    <form (ngSubmit)="onSubmit(f)"#f="ngForm">
+        <div ngModelGroup="userData" #userData="ngModelGroup">
+            <div class="mb-3">
+                <label for="inputEmail" class="form-label">Email</label>
+                <input type="email" name="email" required email ngModel #email='ngModel' class="form-control" id="inputEmail" placeholder="name@example.com">
+                <div class="invalid-feedback" *ngIf="email.touched&&email.invalid&&email.errors">
+                    <ng-container *ngIf="email.errors['required']">
+                        L'email' ne peut pas etre vide
+                    </ng-container>
+                    <ng-container *ngIf="email.errors['email']">
+                        L'email' n'est pas valide
+                    </ng-container>
+                </div>
+    
+              </div>
+              <div class="mb-3">
+                <label for="inputPassWord" class="form-label">Password</label>
+                <input type="password" required name="password" #password='ngModel' ngModel class="form-control" id="inputPassWord">
+                <div class="invalid-feedback" *ngIf="password.touched&&password.invalid">
+                    Le mot de passe ne peut pas etre vide
+                  </div>
+              </div>
+        </div>
+        
+          <div class="mb-3">
+            <label for="textereaComment" class="form-label">Comment</label>
+            <textarea name="comment" class="form-control" ngModel id="textereaCommen"></textarea>
+          </div>
+          <div class="text-center">
+            <button  class="btn btn-primary" type="submit">
+                Se connecter
+            </button>
+          </div>
+    </form>
+</div>
